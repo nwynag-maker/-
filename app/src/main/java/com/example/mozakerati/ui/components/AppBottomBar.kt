@@ -12,20 +12,20 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.example.mozakerati.ui.theme.CardCream
-import com.example.mozakerati.ui.theme.Ink
+import com.example.mozakerati.ui.theme.LocalAppColors
 import com.example.mozakerati.ui.theme.Maroon
 
 /** الترتيب من اليمين: المكتبة (0)، الرئيسية (1)، التقارير (2)، حسابي (3) */
 @Composable
 fun AppBottomBar(selected: Int, onSelect: (Int) -> Unit) {
+    val colors = LocalAppColors.current
     val items = listOf(
         "المكتبة" to Icons.Default.LocalLibrary,
         "الرئيسية" to Icons.Default.Home,
         "التقارير" to Icons.Default.BarChart,
         "حسابي" to Icons.Default.Person
     )
-    NavigationBar(containerColor = CardCream) {
+    NavigationBar(containerColor = colors.card) {
         items.forEachIndexed { index, (label, icon) ->
             NavigationBarItem(
                 selected = selected == index,
@@ -36,8 +36,8 @@ fun AppBottomBar(selected: Int, onSelect: (Int) -> Unit) {
                     selectedIconColor = Color.White,
                     selectedTextColor = Maroon,
                     indicatorColor = Maroon,
-                    unselectedIconColor = Ink,
-                    unselectedTextColor = Ink
+                    unselectedIconColor = colors.ink,
+                    unselectedTextColor = colors.ink
                 )
             )
         }

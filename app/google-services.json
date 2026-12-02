@@ -1,0 +1,34 @@
+{
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "mozakerati-replace-me",
+    "storage_bucket": "mozakerati-replace-me.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:aaaaaaaaaaaaaaaaaaaa",
+        "android_client_info": {
+          "package_name": "com.example.mozakerati"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "000000000000-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDummyReplaceWithYourFirebaseApiKey000"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

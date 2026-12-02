@@ -41,13 +41,13 @@ import com.example.mozakerati.ui.notes.Question
 import com.example.mozakerati.ui.theme.CardCream
 import com.example.mozakerati.ui.theme.Cream
 import com.example.mozakerati.ui.theme.Ink
+import com.example.mozakerati.ui.theme.LocalAppColors
 import com.example.mozakerati.ui.theme.Maroon
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
 
-private val LineColor = Color(0xFFDCD2C8)
 private val TagOptions = listOf("عام", "مهم", "مراجعة", "امتحان")
 private val SubjectOptions = NoteCategory.entries.filter { it != NoteCategory.All }
 
@@ -340,6 +340,7 @@ private fun NotebookCard(
     onComingSoon: () -> Unit
 ) {
     val lineHeight = 34.sp
+    val lineColor = if (LocalAppColors.current.isDark) Color(0xFF4A3F3A) else Color(0xFFDCD2C8)
 
     Surface(
         shape = RoundedCornerShape(24.dp),
@@ -425,7 +426,7 @@ private fun NotebookCard(
                             val step = lineHeight.toPx()
                             var y = step
                             while (y < size.height) {
-                                drawLine(LineColor, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+                                drawLine(lineColor, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
                                 y += step
                             }
                         },

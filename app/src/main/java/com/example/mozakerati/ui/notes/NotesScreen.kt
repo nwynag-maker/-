@@ -58,7 +58,9 @@ data class Note(
     val pinned: Boolean = false,
     val tag: String = "عام",
     val body: String = "",
-    val questions: List<Question> = emptyList()
+    val questions: List<Question> = emptyList(),
+    val cloudId: String = "",
+    val updatedAt: Long = 0L
 )
 
 private val IconTint = Color(0xFFEBD8D6)

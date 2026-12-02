@@ -28,14 +28,16 @@ import com.example.mozakerati.ui.components.routeForTab
 import com.example.mozakerati.ui.theme.CardCream
 import com.example.mozakerati.ui.theme.Cream
 import com.example.mozakerati.ui.theme.Ink
+import com.example.mozakerati.ui.theme.LocalAppColors
 import com.example.mozakerati.ui.theme.Maroon
 
 @Composable
 fun HomeScreen(onNavigate: (String) -> Unit = {}) {
     // الواجهة كلها من اليمين إلى اليسار
+    val colors = LocalAppColors.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Scaffold(
-            containerColor = Cream,
+            containerColor = colors.background,
             bottomBar = { AppBottomBar(selected = 1) { onNavigate(routeForTab(it)) } }
         ) { padding ->
             Column(
@@ -45,12 +47,12 @@ fun HomeScreen(onNavigate: (String) -> Unit = {}) {
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                TopBar()
+                TopBar { onNavigate("settings") }
 
                 Image(
-                    painter = painterResource(R.drawable.logo),
+                    painter = painterResource(R.drawable.logo_home),
                     contentDescription = "شعار مذاكرتي",
-                    modifier = Modifier.height(220.dp)
+                    modifier = Modifier.height(200.dp)
                 )
 
                 Text(
@@ -82,7 +84,8 @@ fun HomeScreen(onNavigate: (String) -> Unit = {}) {
 }
 
 @Composable
-private fun TopBar() {
+private fun TopBar(onSettings: () -> Unit) {
+    val colors = LocalAppColors.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -90,7 +93,7 @@ private fun TopBar() {
     ) {
         // في RTL العنصر الأول يظهر على اليمين
         Box {
-            RoundIconButton(Icons.Default.Notifications, "الإشعارات")
+            RoundIconButton(Icons.Default.Notifications, "الإشعارات", colors.card) {}
             Box(
                 Modifier
                     .size(10.dp)
@@ -98,16 +101,21 @@ private fun TopBar() {
                     .align(Alignment.TopEnd)
             )
         }
-        RoundIconButton(Icons.Default.Settings, "الإعدادات")
+        RoundIconButton(Icons.Default.Settings, "الإعدادات", colors.card, onSettings)
     }
 }
 
 @Composable
-private fun RoundIconButton(icon: ImageVector, description: String) {
+private fun RoundIconButton(
+    icon: ImageVector,
+    description: String,
+    surfaceColor: androidx.compose.ui.graphics.Color,
+    onClick: () -> Unit
+) {
     Surface(
-        onClick = { /* TODO */ },
+        onClick = onClick,
         shape = CircleShape,
-        color = CardCream,
+        color = surfaceColor,
         shadowElevation = 2.dp,
         modifier = Modifier.size(44.dp)
     ) {

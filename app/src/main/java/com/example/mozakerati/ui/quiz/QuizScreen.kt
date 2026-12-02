@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,24 +28,45 @@ import com.example.mozakerati.ui.notes.QuestionType
 import com.example.mozakerati.ui.theme.CardCream
 import com.example.mozakerati.ui.theme.Cream
 import com.example.mozakerati.ui.theme.Ink
+import com.example.mozakerati.ui.theme.LocalAppColors
 import com.example.mozakerati.ui.theme.Maroon
 
 private val CorrectColor = Color(0xFF2E7D32)
-private val CorrectBg = Color(0xFFDDEFD9)
+private val CorrectBg: Color
+    @Composable @ReadOnlyComposable get() =
+        if (LocalAppColors.current.isDark) Color(0xFF1E3A24) else Color(0xFFDDEFD9)
 private val WrongColor = Color(0xFFB3261E)
-private val WrongBg = Color(0xFFF6D9D9)
-private val TrackColor = Color(0xFFE3D9CF)
+private val WrongBg: Color
+    @Composable @ReadOnlyComposable get() =
+        if (LocalAppColors.current.isDark) Color(0xFF45201F) else Color(0xFFF6D9D9)
+private val TrackColor: Color
+    @Composable @ReadOnlyComposable get() =
+        if (LocalAppColors.current.isDark) Color(0xFF4A3F3A) else Color(0xFFE3D9CF)
 
 private enum class ChoiceState { Neutral, Selected, Correct, Wrong }
 
 @Composable
-fun QuizScreen(noteTitle: String, questions: List<Question>, onExit: () -> Unit) {
+fun QuizScreen(
+    noteTitle: String,
+    questions: List<Question>,
+    onExit: () -> Unit,
+    onFinished: (score: Int, total: Int) -> Unit = { _, _ -> }
+) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         var index by remember { mutableIntStateOf(0) }
         var score by remember { mutableIntStateOf(0) }
         var round by remember { mutableIntStateOf(0) }
+        var recordedRound by remember { mutableIntStateOf(-1) }
 
         BackHandler { onExit() }
+
+        // تسجيل النتيجة مرة واحدة لكل جولة عند الانتهاء
+        LaunchedEffect(index, round) {
+            if (questions.isNotEmpty() && index >= questions.size && recordedRound != round) {
+                onFinished(score, questions.size)
+                recordedRound = round
+            }
+        }
 
         Scaffold(containerColor = Cream) { padding ->
             Column(
